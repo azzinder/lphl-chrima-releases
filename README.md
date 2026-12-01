@@ -9,7 +9,7 @@ Additional terms under AGPL-3.0 section 7 apply: see AUTHORS.md.
 # Fasouli
 
 A private, full-featured personal finance app for Android, Linux (Arch Linux and an AppImage), macOS, SailfishOS, iOS
-and the web, built with Expo (SDK 57) and React Native. Every feature is free. Data lives on the device in SQLite and
+and the web, built with Expo (SDK 58) and React Native. Every feature is free. Data lives on the device in SQLite and
 syncs between your devices through your own cloud storage; an online version on your own Nextcloud server reaches it
 from any browser.
 
