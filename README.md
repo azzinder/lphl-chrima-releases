@@ -195,6 +195,8 @@ The build history is under **Actions → Build**. Its jobs hand their files to t
 - Exclude filters: leave out transactions with some tags (e.g. all but `#UNPAID`), categories (with their
   subcategories and split parts) or payees
 - Periods by day, week, month, quarter, year or all time, with income, expense and net totals
+- Every transaction in a list is numbered 1…N, top to bottom, over what is shown: a new period, account, search or
+  filter numbers them again
 
 **Receipts and attachments (Android)**
 - Attach receipt photos (camera or gallery) and any other file (PDF, invoice, …) to a transaction.
@@ -550,8 +552,9 @@ python3 docs/site/build.py /path/to/fasouli-site
 
 Only Python's standard library is needed. Every link inside the folder is relative and the pages run no script and load
 nothing from other sites, so the folder works at an address of its own or inside another site (as `/fasouli/` on the
-LPHL site). English is at the top of the folder, Greek under `el/`. Build it again after a change to the guide or to
-the support page. `docs/` is outside the app builds, so a change there alone starts none.
+LPHL site). The links that leave the folder are absolute, as the download links are and as **Open online** is
+(`ONLINE_URL` in `build.py`: the online version on LPHL's own server). English is at the top of the folder, Greek under
+`el/`. Build it again after a change to the guide or to the support page. `docs/` is outside the app builds, so a change there alone starts none.
 
 ## Run it
 
