@@ -8,10 +8,10 @@ Additional terms under AGPL-3.0 section 7 apply: see AUTHORS.md.
 
 # Fasouli
 
-A private, full-featured personal finance app for Android, Linux (Arch Linux and an AppImage), macOS, SailfishOS, iOS
-and the web, built with Expo (SDK 58) and React Native. Every feature is free. Data lives on the device in SQLite and
-syncs between your devices through your own cloud storage; an online version on your own Nextcloud server reaches it
-from any browser.
+A private, full-featured personal finance app for Android, Linux (Arch Linux and an AppImage), macOS, SailfishOS and
+the web, built with Expo (SDK 58) and React Native. There is no iPhone app. Every feature is free. Data lives on the
+device in SQLite and syncs between your devices through your own cloud storage; an online version on your own
+Nextcloud server reaches it from any browser.
 
 Fasouli (formerly LPHL FASOULI, before that LPHL CHRIMA, and before that Money Dance) keeps all your money in one place: accounts in any
 currency, including cryptocurrencies and gold; income and expenses with categories, payees and tags; transfers and
@@ -27,17 +27,19 @@ Fasouli.
 
 ## Download
 
-Every push to `main` builds the app for Android, Linux, macOS and SailfishOS on GitHub Actions and publishes it here:
+Every push to `main` builds the app for Android, Linux, macOS and SailfishOS on GitHub Actions and publishes it here,
+open to everyone (the five newest versions), where the apps look for new versions themselves too (**Updates**, under
+Features):
 
-**https://github.com/azzinder/LPHL-FASOULI/releases/tag/lphl-chrima**
+**https://github.com/azzinder/lphl-chrima-releases/releases**
 
 Each build is numbered `3.0.<build>` and dated (`2.0.<build>` before version 3, which brought the release signing key
 and the sturdier sync and lock, `1.0.<build>` before version 2, which brought the second amount; the build number simply
 continues). The release page shows its version, date and the commit it was built from; the app
 shows its version and date at the bottom of **More**, so you can tell whether a device has the latest.
 
-The same files are also published to the public **https://github.com/azzinder/lphl-chrima-releases/releases**
-(the five newest versions), where the apps look for new versions themselves: see **Updates** under Features.
+The same files stay in the source's own repository, which is private: the release `lphl-chrima` of
+https://github.com/azzinder/LPHL-FASOULI/releases.
 
 **Betas**: a push to the `beta` branch builds the same files (all but the macOS disk image) as a beta,
 `3.0.<build> beta`, published as a prerelease: `lphl-chrima-beta` here and `v3.0.<build>-beta` in the public repository
@@ -48,7 +50,7 @@ version and, with **Beta versions** on, is offered the next betas; it moves on t
 newer. To go back to the regular version, uninstall the beta, install the regular one and take the data back from sync
 or a backup.
 
-1. Open that link on your Android phone (sign in to GitHub if the repository is private).
+1. Open that link on your Android phone.
 2. Tap **lphl-fasouli-3.0.41.apk** to download it (the version is in the name; `lphl-fasouli.apk` is the same file).
 3. Open the downloaded file. Android asks once to allow installing apps from your browser or file manager; allow it.
 4. Tap **Install**. Newer builds install over the old one and keep your data.
@@ -103,6 +105,7 @@ or was switched off:
 | SailfishOS (armv7hl) | https://github.com/azzinder/lphl-chrima-releases/releases/latest/download/lphl-fasouli-sailfish-armv7hl.rpm |
 | Online | https://github.com/azzinder/lphl-chrima-releases/releases/latest/download/lphl-fasouli-web.zip |
 | Online, every file's SHA-256 | https://github.com/azzinder/lphl-chrima-releases/releases/latest/download/lphl-fasouli-web.SHA256SUMS |
+| Every file's SHA-256 | https://github.com/azzinder/lphl-chrima-releases/releases/latest/download/SHA256SUMS |
 | Version details | https://github.com/azzinder/lphl-chrima-releases/releases/latest/download/version.json |
 
 The release page itself: https://github.com/azzinder/lphl-chrima-releases/releases/latest
@@ -111,7 +114,7 @@ Coming from Money Dance: Fasouli installs as a separate app. In Money Dance, ope
 Back up** and save the file; in Fasouli use **Restore backup** with that file, then uninstall Money Dance.
 To sync again, connect each device to a new, empty WebDAV folder (the sync folder is now `LPHLChrima/`).
 
-The build history is under **Actions → Build**. Its jobs hand their files to the publishing job through a draft release (`build-<number>`, deleted once published), not artifacts, so builds do not fill the account's Actions storage; the build also deletes artifacts older builds left.
+The build history is under **Actions → Build**. Its jobs hand their files to the publishing job through a draft release (`build-<number>`, deleted once published), not artifacts, so builds do not fill the account's Actions storage; a build also deletes the draft releases older builds left. What the publishing job takes from the draft is checked against the SHA-256 each job said of its own files. A push does not stop a build that is running: it waits for it.
 
 <p>
   <img src="docs/screenshots/home.png" width="200" alt="Accounts">
@@ -132,7 +135,8 @@ The build history is under **Actions → Build**. Its jobs hand their files to t
   whole groups and the accounts within each group; the order syncs between devices
 - Net worth across all accounts, converted to your main currency
 - **Hide amounts**: the eye next to the net worth (or an account's balance) turns every amount into blurred dots, on
-  every screen and the widget, until tapped again; what you type in, and PDF reports, still show in full
+  every screen and the widget, until tapped again; percentages, progress bars and charts are hidden with them. What you
+  type in, and PDF reports, still show in full
 - **Privacy PIN** (Settings, 4 to 8 digits): showing what is blurred or hidden asks for it; hiding never does.
   While amounts are blurred, it is also asked before a saved transaction, account, plan or budget opens (their amounts
   show in full there), and before a backup, CSV, QIF or PDF is made; then not again for five minutes, unless something
@@ -140,7 +144,7 @@ The build history is under **Actions → Build**. Its jobs hand their files to t
   text only, the amount range filter waits for the PIN, and a known payee fills in its category but not its last
   amount. The Collected settings sit behind it (**Locked settings**). Setting it shows a
   **recovery code** once (e.g. `K7QM-2XPA-9TWE`): write it down, it is the only way to set a new PIN if this one is
-  forgotten. After five wrong tries it waits, longer each time. The PIN and the code are kept as hashes only, on that
+  forgotten. After five wrong tries it waits, longer each time; after ten only the recovery code helps. The PIN and the code are kept as hashes only, on that
   device, for that space; they are never in a backup, and restoring one leaves what is hidden on the device as it is
 - Accounts in another currency (e.g. a bitcoin wallet) also show their value in the main currency and the rate used;
   their transactions in a cryptocurrency show it too
@@ -187,7 +191,9 @@ The build history is under **Actions → Build**. Its jobs hand their files to t
 - Tags, reference or cheque numbers, notes, and statuses (not cleared, cleared, reconciled, void). Lists show each
   transaction's tags as labels in the tag's color next to the payee.
 - The amount field is a calculator: type `12,50+3*2`. Both `,` and `.` work as the decimal separator.
-- Duplicate, quick status toggle and delete from a long-press menu
+- Duplicate, quick status toggle and delete from a menu (long press, the ⋮ of the row, or a right click on a computer);
+  a deleted transaction can be brought back with **Undo** for a few seconds
+- Leaving a form with unsaved changes asks first
 - Search that ignores accents (e.g. `ΚΑΦΕΣ` finds `καφές`), in notes, payee, category, tags, account, reference /
   cheque number and amounts: `45` finds 45.00 to 45.99, `45,50` exactly 45.50 (split parts too)
 - Filters by account, type, category (including subcategories and split parts), payee, tag, status, reference /
@@ -200,7 +206,7 @@ The build history is under **Actions → Build**. Its jobs hand their files to t
 
 **Receipts and attachments (Android)**
 - Attach receipt photos (camera or gallery) and any other file (PDF, invoice, …) to a transaction.
-  Photos are kept at up to 1800 px; tap one to see it full width, or share it.
+  Photos are kept at up to 1800 px; tap one to see it full screen, enlarge it (buttons or a double tap), or share it.
 - Receipt scanning: photograph a receipt and the app fills in the total, the date and the store, in Greek or
   English. The text is read on the phone (Tesseract OCR); the photo is never uploaded for this.
 - Attachments sync between devices, encrypted like the rest of the data, and are included in backups.
@@ -212,7 +218,8 @@ The build history is under **Actions → Build**. Its jobs hand their files to t
 **Plans and templates**
 - Templates for frequent entries
 - Recurring plans (daily, weekly, monthly or yearly, every N periods, optional end date)
-- Plans are recorded automatically, or wait for you to apply or skip each one
+- Plans wait for you to record or skip each one (a skip can be undone), or are recorded automatically if you say so;
+  one whose first date has already passed asks whether the ones before today count too
 - With sync, an automatic plan is recorded once however many devices open that day, once they all run this version:
   each waits for its sync pass first, and an occurrence has the same ids on every device. A device with no connection
   records it from the plan as it knows it, and never undoes an edit or deletion made elsewhere, of it or of the plan;
@@ -225,10 +232,10 @@ The build history is under **Actions → Build**. Its jobs hand their files to t
   synced yet counts over the merge, except a status an older version set on one side of a transfer. Rarely, after two
   devices merged in turn, a device that had heard of neither records it late: it may then stay beside one changed on
   another device, or come back after one was deleted there; delete it
-- Due plans are shown on the home screen
+- Plans waiting for you are shown on the home screen
 - Reminders (Android): a notification on the day a plan falls due, or 1 or 3 days before, at the hour you choose,
   and for manual plans still waiting to be recorded; tapping it opens the plans. Turn them on in **Settings**.
-  While the password lock is on they show no names or amounts
+  While a lock is on, with a password or a fingerprint, they show no names or amounts
 
 **Budgets**
 - Weekly, monthly, quarterly or yearly budgets, for all accounts or one account, in any currency
@@ -240,6 +247,7 @@ The build history is under **Actions → Build**. Its jobs hand their files to t
   and income by category, month by month, and optionally every transaction. On Android share it as PDF or print it;
   on Linux and macOS the print dialog prints it or saves it as PDF; on SailfishOS it is saved as a page to print elsewhere.
   Open it from the PDF button on Reports, or from an account's menu
+- Accounts in a currency without a rate are left out of totals, reports and budgets, and a note names the currency
 - Spending or income by category as a ring chart and ranked list, with drill-down through both levels of subcategories
 - Income vs expenses per month or year, with averages and savings rate
 
@@ -248,7 +256,9 @@ The build history is under **Actions → Build**. Its jobs hand their files to t
   British gold sovereigns (XGS, valued by the 7.32 g of gold they contain) and the cryptocurrencies BTC, ETH, SOL,
   XRP, USDT and USDC
 - Manual exchange rates, or online updates: currencies from European Central Bank data, gold and cryptocurrencies
-  (which the ECB does not publish) from market prices
+  (which the ECB does not publish) from market prices, asked for only if an account has them. The screen names the
+  services asked; a new rate more than twice, or less than half, the kept one is used only after a question. Each rate
+  is kept with the main currency it is in, so devices with different main currencies read it right
 - A new account in a currency without a rate gets it online right away; without one, the app says so instead of
   guessing. (The online version gets its rates from the phone through sync instead.)
 
@@ -262,7 +272,7 @@ The build history is under **Actions → Build**. Its jobs hand their files to t
   all data** reaches every synced device, and the confirmations say so
 - Import a full backup from another Android finance app (`.zip`, or encrypted `.enc` with its password) under
   **More → Backup & data**. Accounts, categories, payees, tags, transfers, splits and archived transactions come
-  across and are added to what is already there. The file is opened on the phone; nothing is uploaded.
+  across and are added to what is already there. The file is opened on the device; nothing is uploaded.
 
 **Sync between devices**
 - Keeps phones and tablets in step, including a partner's phone, through a folder in your own cloud storage.
@@ -298,8 +308,10 @@ The build history is under **Actions → Build**. Its jobs hand their files to t
   earlier, "Combine" keeps what was changed (and deleted) meanwhile.
 - A split transaction or a transfer edited on two devices at once stays whole: one device's edit wins entirely.
   Two devices starting the same empty folder at the same moment end up sharing one encryption key.
-- A sync file that cannot be read is reported with its path (not as a wrong password), and a change this device
-  cannot apply is skipped and counted on the sync screen instead of blocking every later one. Changes to parts of the
+- A sync file that cannot be read stops only the device it came from: the sync screen names it (not a wrong password),
+  the others go on as usual, and this device asks for what the file held. Once that device runs a version after 3.0.81
+  too, it sends it again at its next sync. A change this device cannot apply is skipped and counted on the sync screen
+  instead of blocking every later one. Changes to parts of the
   data an older app version does not know are kept and applied after the app is updated.
 - Devices on different versions are pointed out on the sync screen (and in the notice on the main screens, except a
   newer version outside the online version, whose update the apps offer anyway): **Changes from an older version**
@@ -327,9 +339,17 @@ The build history is under **Actions → Build**. Its jobs hand their files to t
   stands its first sync since in for it, which it neither writes nor uses to claim folders as its own. Each sync notes what the `head.json` files it reads say (a folder deleted
   on the server drops off), and a device updated from a version without the list reads every folder once; until then
   the card says the list follows the next sync.
-- End-to-end encrypted: everything is encrypted on the phone (AES-256-GCM) before it is uploaded, with an
-  encryption password you choose when you first connect. Other devices need that password to join; the cloud
-  service only ever sees encrypted files. The password is not stored anywhere else, so it cannot be recovered.
+- Before **Use the cloud data** replaces what this device has, and before another device's changes delete a large part
+  of the transactions (at least 50, and 30% of them), a copy goes to the automatic backups (**Backup & data**); the
+  sync screen says so. The online version keeps no copies.
+- End-to-end encrypted: everything is encrypted on the device (AES-256-GCM) before it is uploaded, with an
+  encryption password of at least 12 characters you choose when you start the folder (a folder started earlier with a
+  shorter one keeps it). Other devices need that password to join; the cloud service can read none of it: it
+  sees that the folder is Fasouli's, how many devices write to it, when they upload, how many attachments there are and
+  how large the files are. The password is not stored anywhere else, so it
+  cannot be recovered. A device that has once joined keeps the key: to shut a lost one out, stop syncing everywhere and
+  start a new folder with a new password.
+- Addresses begin with `https://`. Plain `http://` works only inside the local network (a NAS), after a warning.
 - Receipt photos and other attachments travel the same way, encrypted.
 - The login and the encryption key are kept in the phone's secure storage. Data travels over HTTPS.
 - The same data from any browser, through the [online version](#online-version-on-your-nextcloud-server) on your own
@@ -355,7 +375,7 @@ The build history is under **Actions → Build**. Its jobs hand their files to t
   Inter Tight because Archivo has no Greek letters) and Nocturne (the LPHL site's: always dark, deep blue with a
   lilac accent and a glow, Inter type). Classic and Modernist in light, dark or system theme.
 - Two looks, as on the LPHL site: Flat, or Glass in two kinds: Panes (cards as panes of glass over a wallpaper
-  tinted with the chosen color, as on the LPHL admin panel's Home) or One pane (each screen on one frosted pane over
+  tinted with the chosen color) or One pane (each screen on one frosted pane over
   that wallpaper, as on the site, its cards lighter wells in it). Text colors that would not read somewhere on their
   ground take a deeper or lighter shade throughout; browsers also blur what lies under the bars and sheets, elsewhere
   sheets and dialogs are nearly opaque
@@ -363,11 +383,23 @@ The build history is under **Actions → Build**. Its jobs hand their files to t
   Terracotta, Oil lamp, Vesper, Modernist, Peach, Pistachio, Sky blue, Lilac), each with a light and dark version.
   The lock screen and the home-screen widget follow the chosen colors.
 - Text on colored areas (the net-worth card, main buttons): white, as in the palette, or a color of your own
+- Whatever the colors, small text keeps a contrast of at least 4.5:1 with its ground and buttons and marks 3:1: a color
+  that would not is shown deeper or lighter (`src/theme/colors.ts`). A selected chip also carries a tick, and icons,
+  switches, progress bars and charts have names for screen readers
 - The week can start on Monday or Sunday
-- App lock with Face ID, fingerprint or the device PIN, or with a password (new locks use 200,000 PBKDF2 rounds).
-  Wrong passwords are counted across restarts: after five, each further one makes the next try wait (30 s, doubling
-  up to an hour), on the lock screen and in the Security sheets alike
-- The data on the device is encrypted; with the password lock on, it cannot be read without the password, and neither
+- App lock with Face ID, fingerprint or the device PIN, or with a password of at least 8 characters (600,000 PBKDF2
+  rounds; a lock an earlier version made is brought up to that the next time its password is typed). Wrong passwords
+  are counted across restarts: after five, each further one makes the next try wait (30 s, doubling up to an hour), on
+  the lock screen and in the Security sheets alike; on Android the wait follows the time since the phone started, so
+  changing the clock does not shorten it. Every change of a password, and turning the lock off, asks for the current one;
+  the fingerprint lock asks for the fingerprint before it goes on or off
+- Both locks close the app after 30 seconds in the background (five minutes at most while Fasouli itself sent the user
+  to the camera, a file or a sign-in page); on Linux, macOS and SailfishOS the password lock also closes it after 10
+  minutes without use. The password lock takes the screens down, closes the database and wipes its key from memory
+- While a lock is on, Android keeps the app out of screenshots, recordings and the recent apps (**Allow screenshots** in
+  **Security & lock** undoes it)
+- The data on the device is encrypted (receipt photos and other attached files are not: only the phone's or the
+  computer's own encryption covers them); with the password lock on, it cannot be read without the password, and neither
   can the sync sign-in (the Nextcloud password and the encryption key are sealed with the space's database key, which
   only the password opens; a space's sign-in kept by an earlier version is sealed at that space's first sync after
   updating). On Linux the keys live in the computer's keyring, on a Mac in the Keychain ("Fasouli Safe Storage";
@@ -375,8 +407,9 @@ The build history is under **Actions → Build**. Its jobs hand their files to t
   a keyring (and always on SailfishOS) they are kept in
   the app's data folder, so without the password lock **Settings → Security & lock** warns that they are unprotected.
   That screen also keeps **Diagnostics** there: the last starts of the app (how they came about and how long they
-  took), when it was hidden or closed, and uncaught errors, for finding problems; nothing in it leaves the device
-- A second password: typing it opens a separate, empty space instead of your data. Nobody can tell whether one is
+  took), when it was hidden or closed, and uncaught errors, for finding problems; nothing in it leaves the device.
+  While the password lock is on it notes only what kind of error it was, never its words
+- A second password: typing it opens a separate space instead of your data, empty at first. Nothing in the app tells whether one is
   set: every space shows the same lock settings (they never say whether a second password is set), a second password
   set inside the second space opens yet another space, the stored lock settings look the same either way, and
   unlocking takes the same time whichever password is typed. The second space never syncs with or reveals the first:
@@ -388,21 +421,24 @@ The build history is under **Actions → Build**. Its jobs hand their files to t
   back to it, choose **Password** there and type your real password as the new one.
   The keystore and the file system look the same whether or not a second password exists: the sync entries exist
   from the first start, and every slot's secrets, database file and attachment folder from the moment the lock is
-  turned on. The second space starts with only
-  the real one's language, currency and look, never its sync or privacy settings, and replacing or removing a second
-  password also ends that space's sync (its sign-in and encryption key go; its Nextcloud app password, sealed with
+  turned on (a file that has been used is larger and newer than one that has not: that much shows to whoever holds the
+  files). The second space starts with only
+  the real one's language, currency and look, never its sync or privacy settings; the look stays common to all of them.
+  Replacing or removing a second password, and turning the lock off in the real space, deletes what was entered with it
+  and ends that space's sync (its sign-in and encryption key go; its Nextcloud app password, sealed with
   that space's key, usually cannot be read to be withdrawn, so nobody holds it any more, and it stays listed in
   Nextcloud's Devices & sessions until removed there).
-  While the password lock is on, the widget hides amounts.
-- Guided first-run setup, including "I already use Fasouli on another device"
+  While a lock is on, with a password or a fingerprint, the widget hides amounts.
+- Guided first-run setup, including "I already use Fasouli on another device" and "I have a backup file"
 - At start, after the logo: **Fasouli** and its saying ("Φασούλι το φασούλι γεμίζει το σακούλι" / "Bean by bean, the
-  sack fills up.") on your chosen color, for about two seconds
+  sack fills up.") on your chosen color, for a moment
 
 **Updates**
 - The app looks for a new version shortly after it opens and when it comes back, at most twice a day (switch it off,
   or check now, under **Settings → Updates**, also opened by tapping the version at the bottom of **More**)
-- When there is one, it first backs up the data on the device, then offers it: Android downloads it (the size is
-  shown, with progress and Cancel) and opens the installer, which installs it over the current version and keeps the
+- When there is one, a card on the first screen says so (**See it**, or **Skip this version**). Once the user agrees,
+  the data is backed up on the device; then Android downloads it (the size is shown, with progress and Cancel), checks
+  it and opens the installer, which installs it over the current version and keeps the
   data (the first time Android asks to allow installing apps from Fasouli); the Linux and SailfishOS versions
   open the download page, the Mac version downloads the new disk image in the browser (`dmg` in `version.json`; it
   reads only the release `macos`, which each regular version with a disk image refreshes, so a version whose macOS
@@ -410,10 +446,14 @@ The build history is under **Actions → Build**. Its jobs hand their files to t
 - **Beta versions** (on the same screen) offers the betas too (see **Betas** under Download): on by itself in a beta
   build, off in a regular one; off, a beta build is offered only the next regular version. The Mac has no betas and
   no such switch
-- `version.json` carries the APK's SHA-256, and the app checks the download against it before installing
+- `version.json` carries the APK's SHA-256: the app installs only a download that matches it and is this app, signed
+  with the same key as the installed one (`modules/lphl-package`); without a SHA-256 it installs nothing. The Mac
+  version shows the disk image's, to compare in Terminal
+- An automatic backup is also made before a backup is restored, before everything is deleted (which asks for a typed
+  word) and before sync takes a large part of the data away. They hold no receipt photos
 - The automatic backups are encrypted with the key of the space they come from (as unreadable as the database without
   the password, and nothing in them tells the spaces apart); **Backup & data → Automatic backups** lists this space's
-  and restores one. The six newest are kept. The online version is updated on its server instead
+  and restores one. The six newest of each space are kept. The online version is updated on its server instead
 
 **Erevos** (the private messenger by the same maker)
 - The bottom of **More** links to Erevos's download page (`src/lib/erevos.ts`), and so does the guide
@@ -429,15 +469,17 @@ The build history is under **Actions → Build**. Its jobs hand their files to t
 - **Panic app** (Android, `modules/lphl-panic`): Fasouli is a PanicKit responder. A panic app, as Erevos (its **Tell
   other apps**), asks with CONNECT, which opens `lphlchrima://panic` (`src/app/panic.tsx`) for the owner to allow it;
   then its TRIGGER, from that app only (as Android names it, signed as when allowed), closes Fasouli so it opens again
-  only through its lock. Nothing is deleted but the cache, where exports wait in the clear (`Panic.close`)
+  only through its lock. Nothing is deleted but the cache, where exports wait in the clear, and the home-screen widget
+  hides its amounts until Fasouli is opened again (`Panic.close`). Without a lock it only closes: the screen says so.
+  An app that asks more than three times in five minutes is not listened to
 
 ## Online version (on your Nextcloud server)
 
-For when your phone is not at hand: open `https://your-site/lphl-chrima/` in any browser, sign in with Authentik, then
+For when your own device is not at hand: open `https://your-site/lphl-chrima/` in any browser, sign in with Authentik, then
 type the sync encryption password. The page looks the way the site's **Appearance ◐** menu says (style, look,
 theme, palette; own colors give their accent) and follows it when it changes there; with nothing chosen there it is
-bright orange (#FF6200, the Dutch national team's). Changes in Settings last for the session. Your data appears as on the phone, and every change goes back to the server
-right away, so the phone has it at its next sync.
+bright orange (#FF6200, the Dutch national team's). Changes in Settings last for the session. Your data appears as on
+your other devices, and every change goes back to the server right away, so they have it at their next sync.
 
 - **Sign in with Authentik** opens Nextcloud's own sign-in in a new window (Nextcloud's Login Flow v2): sign in with
   Authentik, then **Grant access**. The page finds the folder your devices
@@ -454,10 +496,11 @@ right away, so the phone has it at its next sync.
 - Nothing is kept in the browser: the data is downloaded into the page's memory, and the login and keys live only
   there. **More → Sign out** (or closing or reloading the page) leaves nothing behind. After 15 minutes without use it
   signs out by itself, first hiding the data and uploading anything still waiting (measured by the clock, so time asleep
-  or in the background counts too); the browser asks before the page is closed with changes not yet uploaded.
+  or in the background counts too). If the server takes nothing for another 10 minutes, it signs out all the same and says
+  how many changes were lost. The browser asks before the page is closed with changes not yet uploaded.
 - Decryption happens in the browser: the server still only stores and sends encrypted files. Use a Nextcloud app
   password (**Settings → Security → Devices & sessions**), which you can revoke at any time.
-- The page talks only to its own site: exchange rates arrive from the phone through sync (or are typed in), never from
+- The page talks only to its own site: exchange rates arrive from the other devices through sync (or are typed in), never from
   the rate services.
 - Not there: receipt photos, reminders, the widget, updates and the password lock (there is nothing stored to lock).
   Each browser session that changes something appears to the other devices as one more device (a small folder under
@@ -488,11 +531,12 @@ for each new version:
 
 All three also compress the bundle, the WebAssembly and the fonts on the way out (Brotli or gzip on Apache, gzip on
 nginx: a first load is 2 to 2.5 MB instead of 6; inside the folder these lists replace the site's own, which seldom
-names these types) and tell browsers what to keep: the page is never cached, so a new version shows at once; the files
-it names carry a hash of their content in their names and are kept for a year; `sql-wasm-browser.js` and `.wasm`,
+names these types) and tell browsers what to keep: the page is never cached, so a new version shows at once; the hashed
+files it names carry a hash of their content in their names and are kept for a year; `sql-wasm-browser.js` and `.wasm`,
 which have no hash, are checked with the server at every load (a 304 when unchanged, by the file's date: Apache's
 compressors mark ETags with their name, so those are switched off), so the database loader and its WebAssembly are
-always of one version; so are the app manifest and its icons, so an installed app takes a new one. The desktop
+always of one version; so is every other file, as the app manifest and its icons, so an installed app takes a new one.
+Folders are never listed. The desktop
 (Linux, macOS) and SailfishOS shells keep the hashed files of their own copy the same way and read the rest afresh
 every time; served from the device, they neither compress nor revalidate.
 
@@ -511,18 +555,21 @@ Authentik's forward auth on `/lphl-chrima/`); only a path on the same site is ac
 is taken to be at the root. It is the only file the server should add to the folder. Nextcloud's own paths
 (`/remote.php`, `/index.php/login/v2`, `/login/v2/…`, `/ocs/…`) must stay outside any such gate.
 
-**Content-Security-Policy.** `.htaccess`, `apache.conf` and `nginx.conf` send this policy (with
-`X-Content-Type-Options: nosniff`); the page loads nothing from other sites and has been checked, with no violations,
-under it:
+**Content-Security-Policy.** `.htaccess`, `apache.conf` and `nginx.conf` send this policy; the page loads nothing from
+other sites and has been checked, with no violations, under it:
 
 ```
 default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self';
-font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'
+font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
 ```
 
 `'wasm-unsafe-eval'` (or the broader `'unsafe-eval'`) lets the database (SQLite in WebAssembly) start; `style-src`
 needs `'unsafe-inline'` because the interface sets its styles from script (React Native Web), and without it the
 layout falls apart.
+
+They also send `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, a `Permissions-Policy` that turns off
+the camera, the microphone, the location and payments, and `Cross-Origin-Opener-Policy: same-origin-allow-popups`. Not
+the stricter `same-origin`: the page could then no longer close the Nextcloud window it opens for signing in.
 
 **Keep watching the folder.** A changed file in `lphl-chrima/` would see every user's Nextcloud password and
 encryption password as they are typed. Check it against the release with
@@ -554,7 +601,16 @@ Only Python's standard library is needed. Every link inside the folder is relati
 nothing from other sites, so the folder works at an address of its own or inside another site (as `/fasouli/` on the
 LPHL site). The links that leave the folder are absolute, as the download links are and as **Open online** is
 (`ONLINE_URL` in `build.py`: the online version on LPHL's own server). English is at the top of the folder, Greek under
-`el/`. Build it again after a change to the guide or to the support page. `docs/` is outside the app builds, so a change there alone starts none.
+`el/`. The folder is made anew each time: it must be new, empty or an earlier build of the site, else the script stops
+and changes nothing. The buttons of **Download** use the fixed names of the table above, so they always lead to the newest files.
+Build it again after a change to the guide or to the support page. `docs/` is outside the app builds, so a change there alone starts none.
+
+For an address of its own, add the address with `--base`: search engines and link previews then get full addresses
+(the page's own, its other language, the picture). The LPHL site adds those itself, so its copy is built without it:
+
+```bash
+python3 docs/site/build.py /path/to/fasouli-site --base https://fasouli.example.org/
+```
 
 ## Run it
 
@@ -563,7 +619,7 @@ npm install
 npx expo start
 ```
 
-Then open the app on your phone with **Expo Go** (scan the QR code), or press `a` for an Android emulator, `i` for the iOS simulator or `w` for the browser.
+Then open the app on your phone with **Expo Go** (scan the QR code), or press `a` for an Android emulator or `w` for the browser.
 The home-screen widget needs a real build (the APK above, or `npx expo run:android`), not Expo Go.
 
 To build the APK yourself, as the GitHub workflow does (needs JDK 17 and the Android SDK):
@@ -575,17 +631,33 @@ cd android && ./gradlew assembleRelease   # → android/app/build/outputs/apk/re
 
 A local build without `android/app/release.keystore` is signed with the debug key. The GitHub build signs with the
 project's release key: create it once with `scripts/make-release-keystore.sh` and add the four Actions secrets it
-prints (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`); without
-them the build fails, and it also fails if the APK turns out debug-signed. Keep the keystore and its password safe:
-a lost key means every installed app must be uninstalled once more.
+names (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`); without
+them the build fails, and it also fails if the APK turns out debug-signed. Keep the keystore and its password in two
+safe places outside GitHub, whose secrets cannot be read back: a lost key means every installed app must be uninstalled
+once more.
 
-For Play Store or App Store builds, use EAS: `npx eas-cli@latest build`.
+The build also stops if the APK asks for a permission that is not listed (`.github/scripts/check-apk-permissions.sh`;
+`app.json` and `plugins/with-permissions.js` take out the ones libraries bring and the app does not need) or if one of
+the ready-made native libraries (OpenSSL, Tesseract) is not the file whose SHA-256 is written in
+`.github/scripts/check-native-libs.sh`. Once a month the **Pins** workflow (`.github/workflows/pins.yml`) looks for newer
+versions of Electron, electron-builder and the actions the builds are pinned to, and fails, so GitHub sends a mail, when
+one has aged.
+
+For Play Store builds, use EAS: `npx eas-cli@latest build`.
 
 ### Linux, macOS and SailfishOS versions
 
 They run the web build inside a small shell, with `EXPO_PUBLIC_SHELL` telling the app which one (see
 `src/lib/shell.ts`). The database is SQLite in WebAssembly ([sql.js](https://github.com/sql-js/sql.js)), kept in the
 page's IndexedDB.
+
+- Closing the computer version's window saves what is not saved yet; it asks first when a form has changes or when the
+  save failed. SailfishOS ends an app with its window, so there a change is on the disk within a quarter of a second.
+- The computer version contacts no one by itself: Chromium's spelling dictionaries, which it would fetch from Google,
+  are off on Linux (a Mac uses its own speller).
+- SailfishOS keeps saved files in `Documents/Fasouli/`. A name that is taken gets a number: nothing is overwritten.
+- The SailfishOS version's local server has its own tests, `sailfish/tests/run.sh` (needs g++, Python and Qt 5's
+  development files), which the workflow runs before every build.
 
 ```bash
 # Desktop (Arch Linux package and AppImage), with Electron
@@ -645,6 +717,7 @@ src/
     schema.ts     migrations (PRAGMA user_version)
     sync-schema.ts  change-tracking tables and triggers used by sync
     ids.ts        ids that are unique across devices
+    values.ts     what a column takes: values from a file or another device are checked against it
     repo/         data access: accounts, books, transactions, categories, payees & tags,
                   plans, budgets, rates, reports, backup, CSV/QIF import & export
   lib/            pure logic: money, dates, recurrence, CSV, reports, crypto, the transaction form's rules
@@ -659,21 +732,25 @@ src/
 modules/
   lphl-widget/    the native Android widget (Kotlin, plain RemoteViews) that draws that summary
   lphl-ocr/       on-device OCR for receipts (Kotlin, Tesseract with Greek and English data)
+  lphl-package/   what a downloaded update is: its SHA-256, and whether it is this app with this signature (Kotlin)
+  lphl-panic/     answers a panic app: closes the app and empties its cache (Kotlin)
+  lphl-window/    the window kept out of screenshots, and the phone's uptime (Kotlin)
 desktop/          desktop version for Linux and macOS: Electron around the web build (Arch package, AppImage and the
                   macOS disk image, signed ad hoc); on Linux its windows identify as lphl-chrima (desktopName), like
                   its menu entry, so docks and panels show its icon
-sailfish/         SailfishOS version: Qt/QML app with a WebView and a small local server (RPM)
+sailfish/         SailfishOS version: Qt/QML app with a WebView and a small local server (RPM); tests/ tries the server
 online/           the online version's Apache (.htaccess, Alias) and nginx configuration, and its web app manifest
                   and icons (pwa/, added by add-pwa.sh)
 assets/images/    icon.svg is the logo; every icon (app, Android layers, notification, splash, favicon, desktop and
                   its Mac icon, online app, SailfishOS, the PDF logo in src/lib/logo.ts) is a PNG made from it
 .github/workflows/build.yml   builds all of the above on every push to main and publishes the release
-plugins/          config plugins (OpenSSL for the encrypted database, release signing)
+.github/workflows/pins.yml    says once a month which pinned versions have aged
+plugins/          config plugins (OpenSSL for the encrypted database, release signing, permissions)
 scripts/          make-release-keystore.sh: the release key and the Actions secrets for it
 app.config.ts     app.json plus the release build's version (3.0.<build>, Android versionCode) and date
 ```
 
-Money is stored as integers in minor units (cents). Transfers are two linked rows, one per account. Split transactions are a parent row plus one child row per part, and balances only count parent rows.
+Money is stored as integers in minor units (cents). Transfers are two linked rows, one per account; a void one is void on both. Split transactions are a parent row plus one child row per part, and balances only count parent rows.
 The second amount is a column beside the amount (`transactions.amount2`, `accounts.opening_balance2`, `plans.amount2`,
 schema v7), signed like it; NULL is an empty field (0 in the second version, and the transaction unfinished). Older
 versions of the app ignore it when syncing and leave it as it is.
@@ -692,7 +769,8 @@ computer's name); a row that lacks columns this version has comes from an older 
 one (`devicesBehind`, `newerElsewhere`). What each `head.json` read says, with when it was written (`updatedAt`) and when
 its device connected (`joined`), is noted for the sync screen's device list (`devicesSeen`).
 Every file except `keycheck.json` is encrypted with a key derived from the encryption password (PBKDF2-SHA256,
-150,000 rounds, native on phones). `keycheck.json` holds the salt and a small encrypted marker used to tell a wrong password.
+600,000 rounds, 150,000 in a folder started with 3.0.81 or earlier; native on phones). `keycheck.json` holds the
+salt, the rounds and a small encrypted marker used to tell a wrong password.
 
 Encryption at rest: every database is encrypted with its own random 256-bit key: SQLCipher on phones (expo-sqlite
 built with SQLCipher; `plugins/with-sqlcipher-openssl.js` ships the OpenSSL library it needs), AES-256-GCM over the
@@ -705,7 +783,8 @@ key: use **Backup & data** or sync. Attachment files (receipt photos) are not en
 
 Updates: every release is also published to the public `azzinder/lphl-chrima-releases` as `v3.0.<build>`, with a
 `version.json` (version, build, date, the APK's address, size and SHA-256, the same for the online version's zip
-under `web`, for installers on the server, and the macOS disk image's address and size under `dmg`) that the apps read
+under `web`, for installers on the server, and for the macOS disk image under `dmg`, and every file's size and SHA-256
+under `files`, which the release also holds as `SHA256SUMS`) that the apps read
 from its latest release (`src/lib/updates.ts`); a newer build number is offered. The Mac version reads only the release
 `macos` (`MAC_URL`): the last step of each regular build that made a disk image puts that image there under its fixed
 name, with a `version.json` pointing to it (both uploaded under temporary names first and then renamed, the image
@@ -717,10 +796,11 @@ there, which beta builds (`LPHL_CHANNEL=beta`, `extra.channel` in `app.config.ts
 Publishing there needs, once: the public repository `azzinder/lphl-chrima-releases` (created with a README), a
 fine-grained personal access token with **Contents: Read and write** on that repository only, and that token as the
 Actions secret `RELEASES_TOKEN` of this repository (Settings → Secrets and variables → Actions). Without the secret the
-step is skipped. Each build also keeps that repository's README, `LICENSE` and the README's pictures the same as here
-(`.github/scripts/sync-public-repo.sh`, only what changed), so its page and license stay current. Automatic backups (`src/lib/auto-backup.ts`): `auto-<time>-<random>.bak` in the app's private
+step is skipped. Each build also keeps that repository's README, `LICENSE`, `AUTHORS.md`, `CREDITS.md` and the README's pictures the same as here
+(`.github/scripts/sync-public-repo.sh`, only what changed), so its page and license stay current. Automatic backups (`src/lib/auto-backup.ts`): `auto-<time>-<random>-<slot>.bak` in the app's private
 `backups/` folder (the Linux, macOS and SailfishOS versions: the page's IndexedDB), a header and the backup JSON each sealed with AES-256-GCM
-under the space's database key.
+under the space's database key, the second only readable behind the first. Each password slot has its own six; with a password lock on, the
+slots without any get files of noise, so the files never show how many spaces are in use.
 
 Sync folders per space: the device keeps one mark per space, in the same positions as the password slots and always
 at least four (the unused ones random): an HMAC, under a secret of the device, of the folder's own salt from
@@ -728,7 +808,8 @@ at least four (the unused ones random): an HMAC, under a secret of the device, o
 
 Lock: the password slots live in the device's secure storage, outside the databases, at least four of them; each holds
 a check of its password and its space's sealed database key, unused slots hold random values of the same shape, and
-every slot is checked on each unlock. The first password opens `lphl-chrima.db`, the second `lphl-chrima-2.db`
+every slot is checked on each unlock. One salt is common to all the slots, so an unlock derives one key (600,000 rounds
+of PBKDF2-SHA256) whatever their number. The first password opens `lphl-chrima.db`, the second `lphl-chrima-2.db`
 (created as soon as the lock is on), a second password set there `lphl-chrima-3.db`; nothing is opened until one
 matches.
 
@@ -745,7 +826,8 @@ source code.
 
 ## Third-party components
 
-Every library is listed with its licence in [CREDITS.md](CREDITS.md). In short:
+Every library in the app, and every package used to build it, is listed with its licence in [CREDITS.md](CREDITS.md).
+In short:
 
 Receipt scanning uses [Tesseract4Android](https://github.com/adaptech-cz/Tesseract4Android) and the Greek and
 English models from [tessdata_fast](https://github.com/tesseract-ocr/tessdata_fast), both under the Apache
@@ -759,5 +841,5 @@ one (Linux, macOS) [Electron](https://www.electronjs.org/) (MIT) and the Sailfis
 
 These are not built yet:
 - Sync through Google Drive or Dropbox (the engine is ready; each needs an app registration with that provider)
-- iOS home-screen widget
+- An iPhone app: the code would run there, but nothing is built or tried
 - Split templates
